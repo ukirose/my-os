@@ -1,6 +1,6 @@
 # my-os
 
-RISC-V 32bit (rv32i) 向けのベアメタル OS を、QEMU 上でゼロから実装している学習プロジェクトです。
+RISC-V 32bit (rv32i) 向けのベアメタル OS を、公開教材 [Writing an OS in 1,000 Lines](https://github.com/nuta/operating-system-in-1000-lines)（[日本語版](https://1000os.seiya.me/ja/)）をもとに、QEMU 上で実装している学習プロジェクトです。
 
 ## ビルドと実行
 
@@ -70,3 +70,15 @@ OpenSBI がハードウェアを初期化
        yield でコンテキストスイッチ
   -> user_entry      sret で U-mode へ遷移
 ```
+
+## 出典とライセンス
+
+このリポジトリには、次のコードをもとにした部分があります。どれも MIT ライセンスです。著作権表示とライセンスの全文は [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) にあります。
+
+| 出典 | もとにした部分 |
+| :--- | :--- |
+| [Writing an OS in 1,000 Lines](https://github.com/nuta/operating-system-in-1000-lines)（Seiya Nuta） | `kernel/` の起動処理、リンカスクリプト、SBI 呼び出し、`kprintf`、文字列関数、`PANIC`、例外処理、ページ割り当て、ページテーブル、プロセス管理とコンテキストスイッチ、U-mode への遷移 |
+| [xv6](https://github.com/mit-pdos/xv6-public)（MIT） | `kernel/elf.h` の ELF ヘッダの構造体と定数 |
+| [xv6-riscv](https://github.com/mit-pdos/xv6-riscv)（MIT） | `kernel/trap.c` の CSR を読み書きする関数、ページテーブルの型と定数の名前 |
+
+教材は、シェルをフラットバイナリとして埋め込みます。このリポジトリでは ELF のまま埋め込み（`kernel/bootelf.S`）、プログラムヘッダを読んで配置します（`kernel/elf.c`）。この処理は教材にない部分です。
